@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe";
 
+// Vert coaching is no longer sold on the web (see next.config.ts): refuse to
+// create any payment, so nobody can pay for a program we don't deliver.
+const PAYMENTS_OPEN = false;
+
 export async function POST(request: NextRequest) {
+    if (!PAYMENTS_OPEN) {
+        return NextResponse.json({ error: "Payments are closed" }, { status: 410 });
+    }
 
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
     if (!stripeSecretKey) {
