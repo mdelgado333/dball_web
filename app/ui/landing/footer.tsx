@@ -5,7 +5,7 @@ export default function Footer() {
     
     return (
         <div className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <Link href={"/privacypolicy"} className='flex items-center gap-2 hover:underline hover:underline-offset-4'>
+        <Link href={"/privacidad"} className='flex items-center gap-2 hover:underline hover:underline-offset-4'>
         <Image
             aria-hidden
             src="/file.svg"
@@ -13,7 +13,7 @@ export default function Footer() {
             width={16}
             height={16}
           />
-          Privacy Policy
+          Privacidad
         </Link>
         <Link href={"/refundpolicy"} className='flex items-center gap-2 hover:underline hover:underline-offset-4'>
             <Image
@@ -25,20 +25,7 @@ export default function Footer() {
             />
             Refund Policy
         </Link>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link href={"/terminos"} className='flex items-center gap-2 hover:underline hover:underline-offset-4'>
           <Image
             aria-hidden
             src="/globe.svg"
@@ -46,8 +33,18 @@ export default function Footer() {
             width={16}
             height={16}
           />
-          Terms & Conditions
-        </a>
+          Términos
+        </Link>
+        <Link href={"/soporte"} className='flex items-center gap-2 hover:underline hover:underline-offset-4'>
+          <Image
+            aria-hidden
+            src="/file.svg"
+            alt="File icon"
+            width={16}
+            height={16}
+          />
+          Soporte
+        </Link>
       </div>
     )
 }
