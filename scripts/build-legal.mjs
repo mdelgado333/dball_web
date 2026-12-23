@@ -1,7 +1,7 @@
 // Builds the app's legal and support pages (/privacidad, /terminos, /soporte and
 // /en/privacy, /en/terms, /en/support) from the Markdown texts in the app repo.
-// The texts are not edited here: this fills the {{...}} placeholders, drops the
-// email-provider row (no own SMTP yet) and converts to HTML with marked (GFM).
+// The texts are not edited here: this fills the {{...}} placeholders and
+// converts to HTML with marked (GFM).
 //
 //   node scripts/build-legal.mjs ../../App/dball_client-store/docs/legal
 //
@@ -22,8 +22,10 @@ const VALUES = {
     en: 'Calle Salvia 6, Bloque A, 2C, 28232 Las Rozas de Madrid, Spain',
   },
   email: 'support@dball.app',
-  date: { es: '20 de diciembre de 2026', en: 'December 20, 2026' },
+  date: { es: '23 de diciembre de 2026', en: 'December 23, 2026' },
   supabaseRegion: { es: 'UE (Irlanda)', en: 'EU (Ireland)' },
+  emailProvider: 'Resend Inc.',
+  emailRegion: { es: 'UE (Irlanda)', en: 'EU (Ireland)' },
 };
 
 const PLACEHOLDERS = {
@@ -34,6 +36,8 @@ const PLACEHOLDERS = {
     EMAIL_SOPORTE: VALUES.email,
     FECHA: VALUES.date.es,
     REGION_SUPABASE: VALUES.supabaseRegion.es,
+    PROVEEDOR_EMAIL: VALUES.emailProvider,
+    REGION_EMAIL: VALUES.emailRegion.es,
   },
   en: {
     FULL_NAME: VALUES.name,
@@ -42,6 +46,8 @@ const PLACEHOLDERS = {
     SUPPORT_EMAIL: VALUES.email,
     DATE: VALUES.date.en,
     SUPABASE_REGION: VALUES.supabaseRegion.en,
+    EMAIL_PROVIDER: VALUES.emailProvider,
+    EMAIL_REGION: VALUES.emailRegion.en,
   },
 };
 
@@ -57,11 +63,6 @@ const PAGES = [
 const tmp = mkdtempSync(join(tmpdir(), 'legal-'));
 for (const [name, lang] of PAGES) {
   let md = readFileSync(join(source, `${name}.md`), 'utf8');
-  // No own SMTP yet: the email-provider row goes.
-  md = md
-    .split('\n')
-    .filter((line) => !/\{\{(PROVEEDOR_EMAIL|EMAIL_PROVIDER)\}\}/.test(line))
-    .join('\n');
   md = md.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => PLACEHOLDERS[lang][key] ?? m);
   const left = md.match(/\{\{[^}]*\}\}/g);
   if (left) throw new Error(`${name}.md still has ${[...new Set(left)].join(', ')}`);
